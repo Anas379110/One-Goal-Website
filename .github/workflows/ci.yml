@@ -1,0 +1,38 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd websites && npm ci --no-audit --no-fund && npm test && npm run build
+      - run: docker compose up -d --build
+      - name: smoke test
+        run: |
+          for i in $(seq 1 20); do curl -fsS http://localhost:8080/One-Goal-Website/ >/dev/null && break; sleep 2; done
+          curl -fsS http://localhost:8080/One-Goal-Website/ | grep -q "One goal"
+          curl -fsS http://localhost:8080/One-Goal-Website/search/ | grep -q "بحث"
+      - run: docker compose down
+  pages:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd websites && npm ci --no-audit --no-fund && npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: websites/dist }
+      - uses: actions/deploy-pages@v4

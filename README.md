@@ -17,3 +17,14 @@ Develop the Arabic sports news and content site and prepare the responsive publi
 HTML/CSS/JS, Cloudflare Pages, SSL/HTTPS, SEO, AdSense
 
 Details in [TECHSTACK.md](./TECHSTACK.md).
+
+## Implementation (added)
+The Astro site lives in `websites/` and is published at https://anas379110.github.io/One-Goal-Website/ .
+- 30 evergreen articles (club histories, tournament finals, rules and tactics explainers). Each cites its Wikipedia source. Text was drafted by free AI models (Gemini family) from the fetched source text only, followed by an automated check that every number in the article appears in the source; sentences with unmatched numbers were removed. No live news or recent results.
+- Category pages, client-side search, sitemap, privacy, terms, about and contact pages.
+- Docker (nginx) with compose, and a CI workflow that runs tests, the build and a smoke test, then deploys to GitHub Pages.
+
+## Roadmap (future development, not started)
+- Daily news and match reports from verified sources.
+- English edition and RSS feed.
+- Ad slots after approval of the ad networks.

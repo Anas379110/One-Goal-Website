@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://onegoal.anasnet.com/sitemap.xml
+Sitemap: https://anas379110.github.io/One-Goal-Website/sitemap.xml

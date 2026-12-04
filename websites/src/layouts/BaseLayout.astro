@@ -31,12 +31,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString(
   <body class="font-arabic bg-neutral-50 text-neutral-900 min-h-screen flex flex-col">
     <header class="bg-pitch text-white">
       <nav class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-        <a href="/" class="text-xl font-bold">One goal</a>
+        <a href={import.meta.env.BASE_URL} class="text-xl font-bold">One goal</a>
         <div class="flex gap-4 text-sm">
-          <a href="/category/مباريات">مباريات</a>
-          <a href="/category/أخبار_أندية">أخبار أندية</a>
-          <a href="/category/تحليلات">تحليلات</a>
-          <a href="/search">بحث</a>
+          <a href={`${import.meta.env.BASE_URL.replace(/\/$/,'')}/category/مباريات`}>مباريات</a>
+          <a href={`${import.meta.env.BASE_URL.replace(/\/$/,'')}/category/أخبار_أندية`}>أخبار أندية</a>
+          <a href={`${import.meta.env.BASE_URL.replace(/\/$/,'')}/category/تحليلات`}>تحليلات</a>
+          <a href={`${import.meta.env.BASE_URL.replace(/\/$/,'')}/search`}>بحث</a>
         </div>
       </nav>
     </header>
@@ -51,10 +51,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString(
       <div class="max-w-5xl mx-auto px-4 py-6 flex flex-wrap gap-4 justify-between">
         <p>© {new Date().getFullYear()} One goal — anasnet.com</p>
         <div class="flex gap-4">
-          <a href="/about">من نحن</a>
-          <a href="/contact">اتصل بنا</a>
-          <a href="/privacy">سياسة الخصوصية</a>
-          <a href="/terms">شروط الاستخدام</a>
+          <a href={`${import.meta.env.BASE_URL.replace(/\/$/,'')}/about`}>من نحن</a>
+          <a href={`${import.meta.env.BASE_URL.replace(/\/$/,'')}/contact`}>اتصل بنا</a>
+          <a href={`${import.meta.env.BASE_URL.replace(/\/$/,'')}/privacy`}>سياسة الخصوصية</a>
+          <a href={`${import.meta.env.BASE_URL.replace(/\/$/,'')}/terms`}>شروط الاستخدام</a>
         </div>
       </div>
     </footer>
